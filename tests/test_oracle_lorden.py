@@ -170,3 +170,20 @@ def test_einseitige_kurve_waechst_streng_und_hat_die_geplanten_werte():
     at = {int(b): float(v) for b, v in zip(r["b"], r["L"]) if float(b) in (0.0, 2.0, 5.0, 10.0, 20.0, 30.0)}
     assert at[0] == pytest.approx(8.2999, abs=5e-5) and at[2] == pytest.approx(11.7647, abs=5e-5) and at[5] == pytest.approx(15.3727, abs=5e-5)
     assert at[10] == pytest.approx(19.4050, abs=1e-3) and at[20] == pytest.approx(24.4065, abs=1e-3) and at[30] == pytest.approx(27.6671, abs=5e-5)
+
+
+# --- Einseitig ohne Untergrenze: kein endliches Lorden-Maß für lambda < 1 -------------------------------------------------------------------------
+@pytest.mark.parametrize("n", [10, 100, 300])
+def test_einseitiges_lorden_mass_ohne_untergrenze(n):
+    """Startet die einseitige EWMA tief genug, ist ein Alarm in den ersten n Beobachtungen fast ausgeschlossen (Vereinigungsschranke über t = 1..n).
+
+    Z_t ist normalverteilt mit Mittelwert (1-lambda)^t*u + delta*(1-(1-lambda)^t) und Varianz lambda/(2-lambda)*(1-(1-lambda)^(2t))."""
+    c = M.build_card("ewma", LAM, GAMMA)
+    delta, r = 1.0, 1.0 - LAM
+    u = -(abs(c.thr) + delta + 20.0) / r**n
+    schranke = 0.0
+    for t in range(1, n + 1):
+        mean = r**t * u + delta * (1.0 - r**t)
+        sd = math.sqrt(LAM / (2.0 - LAM) * (1.0 - r ** (2 * t)))
+        schranke += 0.5 * math.erfc((c.thr - mean) / (sd * math.sqrt(2.0)))
+    assert schranke < 1e-6  # damit ist E[T] ab u mindestens n*(1 - 1e-6), für jedes n

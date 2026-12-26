@@ -353,7 +353,7 @@ def exp_lorden(lam: float, two: bool, arl0: float, delta: float, b: int) -> dict
 
 
 def verdict_lorden(a: dict) -> tuple[str, str]:
-    """Verdikt Experiment 4: einseitig wächst die Verzögerung mit der Tiefe des Vorlebens (im gerechneten Bereich ohne Grenze), zweiseitig ist das Lorden-Maß das Supremum im Inneren."""
+    """Verdikt Experiment 4: einseitig wächst die Verzögerung mit der Tiefe des Vorlebens (für λ < 1 ohne Grenze), zweiseitig ist das Lorden-Maß das Supremum im Inneren."""
     delta, arl0, lam = a["delta"], a["arl0"], a["lam"]
     if not a["two"]:
         at = a["at"]
@@ -362,12 +362,14 @@ def verdict_lorden(a: dict) -> tuple[str, str]:
         start = "Startwert 0" if a["b"] == 0 else f"Startwert −{a['b']} σ_Z"
         grow = bool(np.all(np.diff(curve) > 0))
         if grow:
-            s.append(f"Die Kurve steigt im gerechneten Bereich (b bis {C.B_MAX}) streng, zwischen b = 10 und 30 um etwa {de(at[30] - at[10], 1)}; "
-                     "ohne Grenze gemessen, eine Grenzaussage ist nicht bewiesen.")
+            s.append(f"Die Kurve steigt im gerechneten Bereich (b bis {C.B_MAX}) streng, zwischen b = 10 und 30 um etwa {de(at[30] - at[10], 1)}.")
         elif float(np.ptp(curve)) < 1e-9:
             s.append("Die Kurve ist konstant: Eine Karte mit λ = 1 hat kein Gedächtnis, das Vorleben spielt keine Rolle.")
         else:
-            s.append("Die Kurve steigt hier nicht überall streng; ein Wachstum ohne Grenze ist in diesem Fall nicht gerechnet.")
+            s.append("Die Kurve steigt hier nicht überall streng.")
+        if lam < 1.0 and float(np.ptp(curve)) >= 1e-9:
+            s.append("Für λ < 1 wächst die Verzögerung ohne Grenze, das Lorden-Maß ist hier unendlich: Von einem immer tieferen Startwert aus geht die Wahrscheinlichkeit, "
+                     "in n Beobachtungen keinen Alarm zu sehen, für jedes n gegen 1 (einseitig ohne Untergrenze, unabhängige Normalwerte, endliche Grenze H).")
         s.append(f"Gewählt: {start} gibt {de(a['selected'])} Beobachtungen. Der einseitige CUSUM (k = {de(C.DEFAULT_K)}) hat Lorden = zero-state = {de(a['cusum_lorden'])} "
                  "(der Zustand 0 ist der schlechteste).")
         if grow:
@@ -422,5 +424,5 @@ def kernfragen(s: Settings, card: dict, cmp: dict, nu: dict, lor: dict) -> list[
         at = lor["at"]
         wachsend = at[30] > at[10] + 1e-9
         lines.append(f"**4. Gibt es ein schlechtestes Vorleben?** Einseitig: ab Startwert 0 sind es {de(at[0])}, ab −5 σ_Z {de(at[5])}, ab −30 σ_Z {de(at[30])} Beobachtungen"
-                     + ("; im gerechneten Bereich ohne Grenze." if wachsend else "; die Tiefe des Vorlebens ändert nichts (kein Gedächtnis)."))
+                     + ("; für λ < 1 wächst sie ohne Grenze." if wachsend else "; die Tiefe des Vorlebens ändert nichts (kein Gedächtnis)."))
     return lines

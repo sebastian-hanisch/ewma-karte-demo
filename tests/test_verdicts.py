@@ -154,12 +154,12 @@ def _lor_one(curve=None):
 def test_verdict_lorden_einseitig_waechst_oder_ist_konstant_oder_nicht_streng():
     kind, text = ev.verdict_lorden(_lor_one())
     assert kind == "info" and "ab Startwert 0 sind es 8,30 Beobachtungen, ab −5 σ_Z 15,37, ab −10 σ_Z 19,40, ab −30 σ_Z 27,67" in text
-    assert "streng, zwischen b = 10 und 30 um etwa 8,3" in text and "nicht bewiesen" in text and "Gewählt: Startwert −5 σ_Z gibt 15,37" in text
+    assert "streng, zwischen b = 10 und 30 um etwa 8,3" in text and "Lorden-Maß ist hier unendlich" in text and "Gewählt: Startwert −5 σ_Z gibt 15,37" in text
     assert "Lorden = zero-state = 8,57" in text and "2,87·10⁻⁷" in text
     assert "Die Kurve ist konstant" in ev.verdict_lorden(_lor_one(np.full(61, 5.0)))[1]
     nicht_streng = np.concatenate([np.linspace(8, 20, 30), np.linspace(20, 18, 31)])
     t = ev.verdict_lorden(_lor_one(nicht_streng))[1]
-    assert "nicht überall streng" in t and "nicht bewiesen" not in t
+    assert "nicht überall streng" in t and "unendlich" in t
 
 
 def _lor_two(**kw):

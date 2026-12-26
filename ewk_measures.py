@@ -4,10 +4,10 @@ Bezeichnungen (Konvention der Linie, Quelle: Quellenbericht der Linie Nr. 22 bis
   nu = Zahl der Beobachtungen VOR der Änderung (letzte Beobachtung vor der Änderung); die Alarmbeobachtung zählt mit, T - nu >= 1.
   D_nu = E_nu[T - nu | T > nu]: erwartete Beobachtungen bis zum Alarm, wenn die Änderung nach nu Beobachtungen kommt und bis dahin kein Alarm war.
   zero-state      = D_0 (Änderung vor der ersten Beobachtung, Start im Startzustand der Karte).
-  Pollak          = sup über nu von D_nu (Pollak 1985, nicht gelesen; hier nach Moustakides u. a. 2009 definiert).
+  Pollak          = sup über nu von D_nu (Pollak 1985, zitiert nach Moustakides u. a. 2009).
   steady-state    = lim D_nu für nu -> unendlich (quasistationär, so rechnen die Vormessungen V1/V12); „steady-state“ ohne Zusatz heißt immer quasistationär.
-  zyklisch        = Summe_k E_k[(T - k)+] / E_inf[T] (Shiryaev-Maß; die Karte startet nach jedem Alarm neu und läuft lange; Lucas/Saccucci 1990, Anhang A,
-                    Lesestufe: Quellenbericht „OCR mit Zeichenverlusten“).
+  zyklisch        = Summe_k E_k[(T - k)+] / E_inf[T] (Shiryaev-Maß; die Karte startet nach jedem Alarm neu und läuft lange; bei Moustakides u. a. 2009,
+                    Gl. 2.2, die „stationary average detection delay“).
   Lorden          = Supremum über nu UND über alle erreichbaren Vorgeschichten (Zustände) der Karte.
 Der Anfangsvorsprung ist eine Auslegung (Startwert S_0 bzw. Z_0 ungleich 0), weder Zähleinheit noch Maß.
 """
@@ -102,7 +102,7 @@ class Card:
         elif self.two:
             d["lorden"] = sup_restlauflaenge(ch1, L1, self.thr)[0]
         else:
-            d["lorden"] = None  # einseitige EWMA: im gerechneten Bereich ohne Grenze (siehe lorden_einseitig)
+            d["lorden"] = None  # einseitige EWMA ohne Untergrenze: für lambda < 1 unendlich (Kurve bis B_MAX: lorden_einseitig)
         d["L1"] = L1
         return d
 

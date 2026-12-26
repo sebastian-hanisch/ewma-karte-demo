@@ -5,9 +5,10 @@ Modell überall: unabhängige Beobachtungen x_t ~ N(delta, 1), Ziel 0, sigma = 1
 der substochastischen Matrix M (Zeile = von, Spalte = nach).
 
 Die Rechenwege sind aus den Vormessungen V1 (`ae_v1_lib.py`) und V12 (`ae_v12_ewma_vergleich.py`) der Linie abgeschrieben, nicht importiert:
-  * Nyström-Verfahren für die Integralgleichung (Page 1954 für den CUSUM, Crowder 1987 für die EWMA; beide nicht gelesen, die Gleichungen
-    sind aus der Kettenüberlegung selbst hergeleitet und gegen das Gitter und die geschlossene Form geprüft, siehe tests/test_oracle_*.py),
-  * Gitter nach Brook/Evans (1972, nicht gelesen) als zweiter, unabhängiger Rechenweg und Zweitentscheider in der App.
+  * Nyström-Verfahren für die Integralgleichung der Lauflänge (die Gleichungen sind aus der Kettenüberlegung hergeleitet und gegen das
+    Gitter und die geschlossene Form geprüft, siehe tests/test_oracle_*.py),
+  * Gitter (Markov-Ketten-Näherung nach Brook/Evans 1972, zitiert nach Lazariv u. a., arXiv 1209.4678) als zweiter, unabhängiger Rechenweg
+    und Zweitentscheider in der App.
 """
 
 import os

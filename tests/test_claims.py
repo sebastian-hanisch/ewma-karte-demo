@@ -258,7 +258,7 @@ def test_annahmentabelle_der_app_steht_unveraendert_in_der_readme():
 def test_readme_nennt_jede_gefrorene_datei_und_die_regeln_der_linie():
     for name in ("ewk_tuned.json", "ewk_cusum2.json", "ewk_abgestimmt.json", "tools/ewk_make_tuned.py"):
         assert name in README and (ROOT / name).exists(), name
-    for text in ("ARL₀ = 370 (gesetzt", "Zufalls-Seed", "quasistationär", "zyklisch", "Shiryaev", "Anfangsvorsprung", "ist eine Auslegung", "nicht belegt", "nicht gelesen"):
+    for text in ("ARL₀ = 370 (gesetzt", "Zufalls-Seed", "quasistationär", "zyklisch", "Shiryaev", "Anfangsvorsprung", "ist eine Auslegung", "nicht belegt", "unendlich"):
         assert text in README, text
     import re
 

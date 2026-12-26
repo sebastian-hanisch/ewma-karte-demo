@@ -14,7 +14,7 @@ bekanntem σ und unabhängigen Werten. Was die Zahlen für einen echten Betrieb 
 EWMA mit λ = 0,2 im zero-state- und im Pollak-Maß bei allen acht geprüften Sprüngen δ = 0,25 bis 4 um 4,6 bis 8,7 % kürzer als die des CUSUM mit k = 0,5 (in Prozent der CUSUM-Verzögerung); im steady-state-Maß
 (quasistationär und zyklisch) gilt das nur bis δ = 0,5 (Verhältnis 0,9256 und 0,9629), bei δ = 0,75 ist es gleichauf, und ab δ = 1 ist die Verzögerung der EWMA um 1,6 bis 3,0 % länger (zyklisch 1,6 bis 2,9 %, quasistationär 1,7 bis 3,0 %). Mit λ = 0,1 kehrt sich die
 Reihenfolge im zero-state-Maß zwischen δ = 1,10 und 1,15 um (bei 1,15 liegt das Verhältnis mit 1,0003 schon im Gleichstandsband), im steady-state-Maß schon zwischen 0,85 und 0,90. Im Lorden-Maß wächst die Verzögerung der einseitigen EWMA mit der Tiefe des Vorlebens im gerechneten
-Bereich ohne Grenze (δ = 1, λ = 0,1: ab Startwert 0 sind es 8,30 Beobachtungen, ab −5 σ_Z 15,37, ab −10 σ_Z 19,40, ab −30 σ_Z 27,67; eine Grenzaussage ist nicht bewiesen). Die zweiseitige EWMA hat im Lorden-Maß 13,56
+Bereich ohne Grenze (δ = 1, λ = 0,1: ab Startwert 0 sind es 8,30 Beobachtungen, ab −5 σ_Z 15,37, ab −10 σ_Z 19,40, ab −30 σ_Z 27,67; ohne Untergrenze wächst sie unbeschränkt, das Lorden-Maß ist hier unendlich, siehe Befund 7). Die zweiseitige EWMA hat im Lorden-Maß 13,56
 gegen 9,92 des zweiseitigen CUSUM; der schlechteste Startwert liegt im Inneren bei etwa −0,91 H, am Rand −H sind es 13,33, im zero-state-Maß dagegen 9,74 gegen 9,92. „EWMA ist besser bei kleinen Sprüngen“ ist deshalb
 ohne Maß, Auslegung und Zähleinheit kein Satz. Die Falle ist, einen Vergleich „bei gleicher ARL₀“ für vollständig zu halten: er legt das Maß der Verzögerung nicht fest, und „bestes λ gegen bestes k“ stimmt beide Karten
 auf den wahren Sprung ab, den man im Betrieb nicht kennt. Gilt für unabhängige Normalwerte mit bekanntem σ, feste EWMA-Grenzen und die Zähleinheit Beobachtungen bis zum Alarm; die Zahlen sind exakt gerechnet, das heißt numerisch ohne Zufall
@@ -162,7 +162,8 @@ Er gewinnt nur im zero-state-Maß (um 23 bis 39 %); im Pollak-Maß gewinnt ihn d
 | 2,0 | Lorden | 1,0104 | unbegrenzt (einseitig) |
 
 **7. Lorden-Maß, einseitige EWMA** (λ = 0,1, δ = 1, ARL₀ = 370): erwartete Beobachtungen bis zum Alarm ab Startwert −b·σ_Z, streng wachsend in b über alle 61 Punkte von b = 0 bis 30, mit abnehmendem Zuwachs (b = 10 bis 20: +5,0; b = 20 bis 30: +3,3);
-eine Grenzaussage ist nicht bewiesen. Test `test_claim_lorden_einseitig`; Orakel: Simulation ab dem Startwert, Verdopplung der Knotenzahl (`tests/test_oracle_lorden.py`).
+die Tabelle endet bei b = 30, die Verzögerung nicht: **Das Lorden-Maß der einseitigen EWMA mit λ < 1 ist hier unendlich.** Von einem immer tieferen Startwert u aus geht die Wahrscheinlichkeit, in n Beobachtungen keinen Alarm zu sehen, für jedes n gegen 1
+(nach t Schritten steckt noch (1 − λ)^t·u in Z_t, und die Grenze H ist endlich; vorausgesetzt: einseitig ohne Untergrenze, unabhängige Normalwerte, also nach unten unbeschränkt). Test `test_claim_lorden_einseitig`, `test_einseitiges_lorden_mass_ohne_untergrenze`; Orakel: Simulation ab dem Startwert, Verdopplung der Knotenzahl (`tests/test_oracle_lorden.py`).
 
 | Startwert | Beobachtungen bis zum Alarm (λ = 0,1, δ = 1, ARL₀ = 370) |
 |---|---|
@@ -221,7 +222,7 @@ Ziel 370 gehört L = 3,00 (2,9997) zweiseitig. Test `test_claim_orakel_gitter_un
 ## Ehrliche Grenzen
 
 Was die Demo nicht zeigt oder nicht kann; negative Befunde stehen gleichrangig. **Keine der beiden gemessenen Auslegungen gewinnt in allen Maßen und bei allen δ, und wer gewinnt, hängt an der Auslegung.** Die EWMA hat unter dem Lorden-Maß
-keine Garantie (einseitig wächst die Verzögerung im gerechneten Bereich, b bis 30, streng und ohne erkennbare Schranke, zweiseitig 13,56 gegen 9,92 bei δ = 1). Das Lorden-Maß gewichtet seltene Vorleben nicht (Z unter −5 σ_Z: etwa 2,87·10⁻⁷ im Sollwert-Betrieb, Näherung); welches Maß zu
+keine Garantie (einseitig ohne Untergrenze ist es für λ < 1 unendlich, zweiseitig sind es 13,56 gegen 9,92 bei δ = 1). Das Lorden-Maß gewichtet seltene Vorleben nicht (Z unter −5 σ_Z: etwa 2,87·10⁻⁷ im Sollwert-Betrieb, Näherung); welches Maß zu
 einem Betrieb passt, entscheidet keine Zahl dieser Seite.
 
 **Annahmen und ihre Grenzen** (dieselbe Tabelle wie in der App, Abschnitt „🚧 Wo die Annahmen enden“):
@@ -230,23 +231,23 @@ einem Betrieb passt, entscheidet keine Zahl dieser Seite.
 | **σ und der Sollwert sind bekannt** | Alle Zahlen gelten für bekannte Parameter; bei aus Daten geschätzten Parametern ist die ARL₀ nicht mehr die gesetzte: nicht gemessen. | folgende Teile der Reihe (Parameter schätzen) |
 | **Beobachtungen sind unabhängig** | Bei Autokorrelation ändern sich ARL₀ und ARL₁ der EWMA: nicht gemessen. | folgende Teile der Reihe (abhängige Werte) |
 | **Normalverteilung** | Schiefe Verteilungen ändern die ARL₀ der EWMA: nicht gemessen. | - |
-| **Feste Grenzen H = L·σ_Z** | Zeitabhängige Grenzen (Steiner 1999, nicht gelesen) sind nicht gerechnet. | - |
+| **Feste Grenzen H = L·σ_Z** | Zeitabhängige Grenzen (mit der exakten Varianz von Z_t) sind nicht gerechnet. | - |
 | **Ausgedachte Reihen** | Es gibt keine reale Reihe, an der dieser Vergleich gemessen wäre; ein Nutzen einer Alarmregel in Logistik, Lager oder Fertigung ist nicht belegt. | - |
 | **Eine feste Auslegung** | Gemessen sind λ = 0,1 und 0,2 gegen k = 0,5 (fest) und das beste λ gegen das beste k (abgestimmt, im Betrieb unbekannt); andere feste Auslegungen (λ = 0,05, 0,3) sind nicht gemessen. | - |
-| **Lorden-Maß der einseitigen EWMA** | Nur das Wachstum bis b = 30 ist gerechnet, eine Grenzaussage nicht; „nur Alarm in die richtige Richtung“ (zweiseitig) ist nicht gemessen. | - |
+| **Lorden-Maß der einseitigen EWMA** | Ohne Untergrenze ist es für λ < 1 unendlich (die Kurve ist bis b = 30 gerechnet); „nur Alarm in die richtige Richtung“ (zweiseitig) ist nicht gemessen. | - |
 | **Anfangsvorsprung** | Nur H/2 bzw. h/2 ist gemessen. | - |
 | **Verfahren und Maß** | Das Shiryaev-Maß ist gerechnet, das Shiryaev-Roberts-Verfahren nicht. | - |
 
 🚧 **Bewusst nicht enthalten / nicht gemessen:**
 
-* Zeitabhängige EWMA-Grenzen (Steiner 1999, nicht gelesen); alle Zahlen gelten für feste Grenzen H = L·σ_Z.
+* Zeitabhängige EWMA-Grenzen (mit der exakten Varianz von Z_t); alle Zahlen gelten für feste Grenzen H = L·σ_Z.
 * Shiryaev–Roberts-Verfahren: das Shiryaev-Maß ist gerechnet, das Verfahren nicht.
-* Lorden für b → ∞ (einseitig): nur das Wachstum bis b = 30; Lorden „nur Alarm in die richtige Richtung“ (zweiseitig) nicht; beim zweiseitigen CUSUM ist „schlechtester Zustand = (0, 0)“ für δ = 1 auf dem Gitter (m = 40, 1600 Zellen)
+* Lorden „nur Alarm in die richtige Richtung“ (zweiseitig); beim zweiseitigen CUSUM ist „schlechtester Zustand = (0, 0)“ für δ = 1 auf dem Gitter (m = 40, 1600 Zellen)
   geprüft, für alle δ nur als Kopplungsargument.
 * Andere feste Auslegungen (λ = 0,05, 0,3; andere k als 0,5 in der festen Auslegung) und andere Vorsprünge als H/2 und h/2.
-* Autokorrelation, geschätzte Parameter, Schiefe: nicht hier. Die Aussage „kleines λ braucht mehr Phase-I-Daten“ ist umstritten (Jones u. a. 2004 gegen Saleh u. a. 2016) und gehört nicht in diese Demo.
+* Autokorrelation, geschätzte Parameter, Schiefe: nicht hier.
 * Reale Daten: keine. Ein zweites Vehikel (Residuen des Erzeugers von `niveausprung-demo`) ist nicht gemessen.
-* Plattform: die Zahlen sind unter Windows mit Python 3.14 gerechnet; die exakten Werte sind bis auf Rundung plattformfest, Simulationen gelten als Band. Die Linux-CI-Prüfung (Docker) ist vor dem ersten Push noch zu machen.
+* Plattform: die Zahlen sind unter Windows mit Python 3.14 gerechnet; die exakten Werte sind bis auf Rundung plattformfest, Simulationen gelten als Band. Die GitHub-CI rechnet die Suite unter Linux.
 * Browser: die App lief headless im Browser-Fenster der Entwicklungsumgebung; alle acht Schnellstarts, die Umschalter „zweiseitig“, „abgestimmt“ und „mit Vorsprung“ und der Expander mit den Formeln liefen ohne Fehlermeldung und ohne KaTeX-Fehler (DOM geprüft). Ein Bildschirmfoto kam nicht zustande (Zeitüberschreitung), das Aussehen ist deshalb nicht gesehen.
 
 Nachbarn: `niveausprung-demo` nutzt die EWMA nur als Nachführer des Niveaus in der Prognose (Kosten, Prognose-Reset, Bestätigungsregel) – hier die Maßfrage mit exaktem Orakel, dort Kosten; nicht vermischen
@@ -273,14 +274,14 @@ Der gesamte erste Lauf der App im AppTest dauert rund 2,7 s (mit Import von Stre
 
 ## Tests
 
-Die Suite hat **177 Tests**; sie läuft seriell in rund 88 s (118 s bei Last durch parallele Sitzungen), mit `pytest -n 8` in rund 61 s (Windows, Python 3.14, je ein Lauf, Zeit nur als Hinweis; größter Einzelposten: das Neurechnen der gefrorenen Daten mit rund 10 s und die AppTest-Läufe mit
+Die Suite hat **180 Tests**; sie läuft seriell in rund 88 s (118 s bei Last durch parallele Sitzungen), mit `pytest -n 8` in rund 61 s (Windows, Python 3.14, je ein Lauf, Zeit nur als Hinweis; größter Einzelposten: das Neurechnen der gefrorenen Daten mit rund 10 s und die AppTest-Läufe mit
 zusammen rund 30 s). Zufall nur mit festen Zufalls-Seeds, Gleitkomma mit Toleranz (relativ 1e-6 bis 1e-9), Simulationen als Band (z-Wert höchstens 4), Brüche und Ganzzahlen exakt.
 
 | Datei | Tests | Inhalt |
 |---|---|---|
 | `tests/test_handbeispiele.py` | 13 | Handbeispiele der Planung: Spielzeug-EWMA in Brüchen (Aufzählung aller 2^t Folgen als Orakel), die fünf Zahlen im Spielzeug, Varianzformel, 5-Zellen-Gitter, λ = 1 |
 | `tests/test_oracle_ewma_karte.py` | 18 | Orakel: Gitter gegen Integralgleichung (Ordnung zwei), alle vier Maße aus Eigenvektor, Besuchszahlen und Matrixfolge, Reihe für das zyklische Maß, 1/p für λ = 1, Simulation (zero-state, D_ν, zyklisch) |
-| `tests/test_oracle_lorden.py` | 16 | Orakel zum Lorden-Maß: Supremum im Inneren (eigene Rastersuche, Gitter, Simulation), Alarmrichtung, CUSUM (schlechtester Zustand über alle Knoten und alle 1600 Zellen), einseitige Kurve |
+| `tests/test_oracle_lorden.py` | 19 | Orakel zum Lorden-Maß: Supremum im Inneren (eigene Rastersuche, Gitter, Simulation), Alarmrichtung, CUSUM (schlechtester Zustand über alle Knoten und alle 1600 Zellen), einseitige Kurve |
 | `tests/test_literatur_ewma.py` | 3 | Paare (λ, L) mit ARL₀ ≈ 500 als eigene Nachrechnung |
 | `tests/test_eigenschaften_karten.py` | 12 | Eigenschaften über 10 bis 40 Zufallsinstanzen (fester Seed): Monotonie, Symmetrie, Skalierung, Pollak gegen eigene Folge, CUSUM-Gleichheit, Verfeinerung, Verteilung, Abstimmung |
 | `tests/test_edge_cases.py` | 14 | Randfälle: λ = 1 und kleinstes λ, δ = 0, großer Sprung, ν = 0 und groß, unerreichbares ARL₀, ein Lauf, Startwert tief, Kreuzungsstelle, Live-Weg des 2D-CUSUM |
@@ -291,15 +292,15 @@ zusammen rund 30 s). Zufall nur mit festen Zufalls-Seeds, Gleitkomma mit Toleran
 | `tests/test_layout.py` | 24 | Schnellstart oben in der Seitenleiste, fester Kopf, Hervorhebung für jeden Regler |
 | `tests/test_footer.py`, `tests/test_runtime_imports.py` | 3 | Footer (App und README), jede Bibliothek steht in `requirements.txt` |
 
-Plattform: die Orakel- und Claim-Tests rechnen mit relativer Toleranz oder als Band; die Linux-CI (Docker) ist vor dem ersten Push noch zu prüfen.
+Plattform: die Orakel- und Claim-Tests rechnen mit relativer Toleranz oder als Band; die GitHub-CI läuft unter Linux (ubuntu, Python 3.12).
 
-## Quellen und Lesestufen
+## Quellen
 
-Alles hier ist Lehrbuchwissen; neu ist nur die Vorführbarkeit mit Zähleinheit und exakten Rechenwegen. **Gelesen (W, laut Quellenbericht der Linienplanung):** Moustakides, Polunchenko, Tartakovsky (2009), arXiv 0908.4119, und Bartroff,
-Tartakovsky (2024), arXiv 2403.18782: Lorden-, Pollak- und Shiryaev-Maß, Konvention für ν (ihre Verzögerungsspalten sind um 0,27 bzw. 0,51 zu klein und werden nicht zitiert). Lucas, Saccucci (1990), Technometrics 32(1): im
-Quellenbericht als Text mit Zeichenverlusten geführt (Scan; die Vormessung nennt sie „nicht lesbar“); es stehen nur Definitionen (zero-state, steady-state, Anhang A) und die Aussage zur Größe des Unterschieds, keine Tabellenzahl;
-die Paare (λ, L) mit ARL₀ ≈ 500 sind eigene Nachrechnung (500 ± 0,5). **Nicht gelesen:** Roberts (1959), Page (1954), Lorden (1971, nur das Abstract), Pollak (1985), Moustakides (1986), Brook, Evans (1972), Steiner (1999). Alle Zahlen
-dieser README sind eigene Nachrechnung in diesem Modell.
+Alles hier ist Lehrbuchwissen; neu ist nur die Vorführbarkeit mit Zähleinheit und exakten Rechenwegen. Alle Zahlen dieser README sind eigene Nachrechnung in diesem Modell.
+
+* Lorden, „Procedures for Reacting to a Change in Distribution“, Annals of Mathematical Statistics 42(6), 1971 ([doi](https://doi.org/10.1214/aoms/1177693055)), Abschnitt 1: das Maß als Supremum über den Änderungszeitpunkt m und das wesentliche Supremum über alle Vorgeschichten. Dort ist m die erste Beobachtung nach der Änderung, ν = m − 1.
+* Moustakides, Polunchenko, Tartakovsky (2009), [arXiv 0908.4119](https://arxiv.org/abs/0908.4119), und Bartroff, Tartakovsky (2024), [arXiv 2403.18782](https://arxiv.org/abs/2403.18782): Lorden-, Pollak- und Shiryaev-Maß, Konvention für ν. Das hier „zyklisch“ genannte Maß ist bei Moustakides u. a. die „stationary average detection delay“ (Gl. 2.2). Pollak (1985) ist hier nach diesen beiden zitiert.
+* Gitter (Markov-Ketten-Näherung) nach Brook und Evans (1972), Biometrika 59, 539–549, zitiert nach Lazariv, Schmid, Zabolotska, [arXiv 1209.4678](https://arxiv.org/abs/1209.4678). Die Paare (λ, L) mit ARL₀ ≈ 500 in `tests/test_literatur_ewma.py` sind eigene Nachrechnung (500 ± 0,5).
 
 ## Dateistruktur
 

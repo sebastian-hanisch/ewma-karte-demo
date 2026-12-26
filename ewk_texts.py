@@ -46,10 +46,10 @@ ASSUMPTIONS_TABLE = """
 | **σ und der Sollwert sind bekannt** | Alle Zahlen gelten für bekannte Parameter; bei aus Daten geschätzten Parametern ist die ARL₀ nicht mehr die gesetzte: nicht gemessen. | folgende Teile der Reihe (Parameter schätzen) |
 | **Beobachtungen sind unabhängig** | Bei Autokorrelation ändern sich ARL₀ und ARL₁ der EWMA: nicht gemessen. | folgende Teile der Reihe (abhängige Werte) |
 | **Normalverteilung** | Schiefe Verteilungen ändern die ARL₀ der EWMA: nicht gemessen. | - |
-| **Feste Grenzen H = L·σ_Z** | Zeitabhängige Grenzen (Steiner 1999, nicht gelesen) sind nicht gerechnet. | - |
+| **Feste Grenzen H = L·σ_Z** | Zeitabhängige Grenzen (mit der exakten Varianz von Z_t) sind nicht gerechnet. | - |
 | **Ausgedachte Reihen** | Es gibt keine reale Reihe, an der dieser Vergleich gemessen wäre; ein Nutzen einer Alarmregel in Logistik, Lager oder Fertigung ist nicht belegt. | - |
 | **Eine feste Auslegung** | Gemessen sind λ = 0,1 und 0,2 gegen k = 0,5 (fest) und das beste λ gegen das beste k (abgestimmt, im Betrieb unbekannt); andere feste Auslegungen (λ = 0,05, 0,3) sind nicht gemessen. | - |
-| **Lorden-Maß der einseitigen EWMA** | Nur das Wachstum bis b = 30 ist gerechnet, eine Grenzaussage nicht; „nur Alarm in die richtige Richtung“ (zweiseitig) ist nicht gemessen. | - |
+| **Lorden-Maß der einseitigen EWMA** | Ohne Untergrenze ist es für λ < 1 unendlich (die Kurve ist bis b = 30 gerechnet); „nur Alarm in die richtige Richtung“ (zweiseitig) ist nicht gemessen. | - |
 | **Anfangsvorsprung** | Nur H/2 bzw. h/2 ist gemessen. | - |
 | **Verfahren und Maß** | Das Shiryaev-Maß ist gerechnet, das Shiryaev-Roberts-Verfahren nicht. | - |
 """
@@ -89,8 +89,7 @@ Die Integralgleichung wird nach Nyström mit Gauss-Legendre-Knoten gelöst (höc
 (Fehler ∝ 1/m²), bei λ = 1 die geschlossene Form 1/p der Shewhart-Karte. Der CUSUM läuft als Kette mit dem Zustand 0 und 60 Knoten; der zweiseitige CUSUM als 2D-Kette (Richardson aus 60 und 100 Zellen je Seite, eingefroren).
 Die Folge D_ν läuft bis ν = 1500; das quasistationäre Maß ist die bedingte Verteilung am Ende der Folge, geprüft gegen den Eigenvektor.
 
-**Literatur und Lesestufen.** Gelesen (im Quellenbericht der Linienplanung): Moustakides, Polunchenko, Tartakovsky (2009), arXiv 0908.4119, und Bartroff, Tartakovsky (2024), arXiv 2403.18782 (Lorden-, Pollak- und Shiryaev-Maß,
-Konvention für ν); deren Verzögerungsspalten sind hier nicht übernommen. Lucas, Saccucci (1990), Technometrics 32(1): im Quellenbericht nur als Text mit Zeichenverlusten (Scan) geführt, aus ihr stehen hier nur Definitionen
-(zero-state, steady-state, Anhang A), keine Tabellenzahl. **Nicht gelesen:** Roberts (1959), Page (1954), Lorden (1971, nur das Abstract), Pollak (1985), Moustakides (1986), Brook, Evans (1972), Steiner (1999).
+**Literatur.** [Lorden (1971)](https://doi.org/10.1214/aoms/1177693055), Annals of Mathematical Statistics 42(6), Abschnitt 1 (dort ist m = ν + 1 die erste Beobachtung nach der Änderung). Moustakides, Polunchenko, Tartakovsky (2009), [arXiv 0908.4119](https://arxiv.org/abs/0908.4119), und Bartroff, Tartakovsky (2024),
+[arXiv 2403.18782](https://arxiv.org/abs/2403.18782) (Lorden-, Pollak- und Shiryaev-Maß, Konvention für ν). Gitter (Markov-Ketten-Näherung) nach Brook und Evans (1972), zitiert nach Lazariv, Schmid, Zabolotska, [arXiv 1209.4678](https://arxiv.org/abs/1209.4678).
 Alles hier ist Lehrbuchwissen; neu ist nur die Vorführbarkeit mit Zähleinheit und exakten Rechenwegen.
 """

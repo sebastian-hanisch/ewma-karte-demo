@@ -1,7 +1,4 @@
-"""Literatur-Referenzwerte (nur als eigene Nachrechnung): Paare (λ, L) mit ARL_0 ≈ 500 aus Lucas/Saccucci (1990), Technometrics 32(1), Tabelle 3.
-
-Lesestufe: im Quellenbericht der Linienplanung nur als Text mit Zeichenverlusten (Scan) geführt, die Vormessung nennt die Quelle „nicht lesbar“. Darum steht hier KEINE Tabellenzahl der Quelle
-als Beleg, sondern nur: mit diesen (λ, L) rechnet die Demo ARL_0 = 500 auf ±0,5. Tabellenzahlen von NIST und die Verzögerungsspalten von Moustakides u. a. (2009) sind fehlerhaft und stehen nicht im Test."""
+"""Paare (λ, L) mit ARL_0 ≈ 500 als eigene Nachrechnung: mit diesen (λ, L) rechnet die Demo ARL_0 = 500 auf ±0,5."""
 
 import pytest
 
