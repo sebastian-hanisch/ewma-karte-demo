@@ -78,6 +78,17 @@ with st.container(key="kopf"):
     st.title("📈 EWMA-Karte: wer schneller ist, hängt am Maß")
 st.markdown(TX.INTRO)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/welche-karte-ist-schneller-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Zwei Alarmregeln wachen über dieselbe Messreihe. Die eine führt einen gleitenden Durchschnitt, in dem alte Werte nach und nach verblassen. Die andere sammelt Überschüsse wie in einem Eimer, der nie weniger als leer sein kann. Beide sind so eingestellt, dass sie gleich selten falschen Alarm geben. Welche eine echte Änderung zuerst meldet, hängt davon ab, wie man zählt: ob die Änderung gleich am Anfang kommt oder erst nach langem ruhigen Lauf, und ob man das ungünstigste Vorleben betrachtet. Alle Messreihen sind ausgedacht, mit unabhängigen Werten und bekanntem Sollwert.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/welche-karte-ist-schneller-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die EWMA-Karte", expanded=True):
     st.markdown(TX.HOW_IT_WORKS)
 
@@ -275,6 +286,24 @@ st.markdown(TX.ASSUMPTIONS_TABLE)
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/welche-karte-ist-schneller-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind unabhängige Beobachtungen, ein Sprung des Mittelwerts und zwei Alarmregeln mit gleicher mittlerer Lauflänge bis zum Fehlalarm. Gesucht ist, wie viele Beobachtungen vom Sprung bis zum Alarm vergehen, je nachdem, wann der Sprung kommt und was davor war.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x_t$ | Beobachtung $t$, vor dem Sprung mit Mittel 0 und Streuung 1 |
+| $\delta$, $\nu$ | Größe des Sprungs; Zahl der Beobachtungen vor dem Sprung |
+| $\lambda$, $Z_t$, $H$ | Glättung, Statistik und Grenze der EWMA-Karte |
+| $k$, $S_t$, $h$ | Referenzwert, Statistik und Schwelle des CUSUM |
+| $T$ | Nummer der Beobachtung, bei der der Alarm kommt |
+| $D_\nu$ | mittlere Verzögerung, wenn der Sprung nach $\nu$ Beobachtungen ohne Alarm kommt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/welche-karte-ist-schneller-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(TX.MATH_HELP)
     st.markdown(TX.MATH_BODY)
     for f in TX.MATH_FORMULAS:
